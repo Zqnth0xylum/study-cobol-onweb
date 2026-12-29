@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBOL練習帳</title>
+<meta name="description" content="ブラウザだけでCOBOLを書いて動かせる、日本語の入門練習帳。インストール不要、自動採点つき。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h23v28H2V7z' fill='%23115740'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M8 9h3v6H8zM14 9h3v6h-3zM20 17h3v6h-3zM8 17h3v6H8z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">目次</button>
+  <a class="brand" href="#/hello">COBOL練習帳</a>
+  <span id="progress"></span>
+  <nav class="top" aria-label="ページ"><a href="#/free">自由に書く</a><a href="#/ref">早見表</a></nav>
+</header>
+<div id="app">
+  <nav id="nav" aria-label="レッスン"></nav>
+  <main id="text" tabindex="-1"><noscript>このサイトを使うには、ブラウザのJavaScriptを有効にしてください。</noscript></main>
+  <section id="bench" aria-label="プログラムを書いて動かす">
+    <div class="tools">
+      <button id="run" class="main" type="button" title="Ctrl + Enter">実行</button>
+      <button id="step" type="button" title="命令を1つずつ実行します">1行ずつ</button>
+      <button id="stop" type="button" disabled>停止</button>
+      <button id="grade" class="red" type="button">採点する</button>
+      <button id="reset" type="button">最初に戻す</button>
+    </div>
+    <div class="ed" id="ed">
+      <div class="corner"></div>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="code">
+        <div id="mark" hidden></div>
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="src" aria-label="COBOLのソースコード" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="結果">
+        <button type="button" role="tab" data-p="out" id="tab-out" aria-controls="p-out">出力</button>
+        <button type="button" role="tab" data-p="vars" id="tab-vars" aria-controls="p-vars">変数</button>
+        <button type="button" role="tab" data-p="files" id="tab-files" aria-controls="p-files">ファイル</button>
+        <span id="state" role="status"></span>
+      </div>
+      <div class="views">
+        <div id="p-out" role="tabpanel" aria-labelledby="tab-out">
+          <div id="result" aria-live="polite"></div>
+          <div class="paper"><pre id="out"></pre>
+            <form id="ask" hidden><label for="line" id="asklabel">入力</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false"><button>送る</button></form>
+          </div>
+          <div id="notes" aria-live="polite"></div>
+        </div>
+        <div id="p-vars" role="tabpanel" aria-labelledby="tab-vars"></div>
+        <div id="p-files" role="tabpanel" aria-labelledby="tab-files"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="js/cobol.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
